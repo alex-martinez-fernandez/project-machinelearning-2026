@@ -20,7 +20,6 @@ The goal is to predict whether a patient with primary biliary cholangitis (PBC) 
 ```
 data/cirrhosis.csv            original dataset (UCI 878)
 aistudio/processes/           AI Studio processes (.rmp), in execution order
-aistudio/figures/             screenshots of every step and result (01–69)
 aistudio/LOG_data_preparation.md   log of the data preparation (in Spanish)
 aistudio/LOG_models.md             log of the modelling and evaluation (in Spanish)
 notebooks/                    Python / Colab notebooks (in progress)
