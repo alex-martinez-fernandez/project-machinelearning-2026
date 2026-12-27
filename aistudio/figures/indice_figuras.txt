@@ -1,0 +1,45 @@
+01_import_formato_csv.jpg | Asistente Import Data: formato del CSV (separador coma, cabecera). Se ven los NA.
+02_import_tipos_columnas.jpg | Asistente Import Data: tipos de columna, Replace errors with missing values activado, Cholesterol/Tryglicerides/Platelets cambiados a integer
+03_datos_importados.jpg | cirrhosis_raw importado: 418 ejemplos, 20 atributos
+04_estadisticas_raw_1.jpg | Statistics de los datos brutos (1/2): NA aparece como categoria en Drug, Ascites, Hepatomegaly, Spiders (106)
+05_estadisticas_raw_2.jpg | Statistics de los datos brutos (2/2): missing en Cholesterol 134, Copper 108, Alk_Phos 106, SGOT 106, Tryglicerides 136, Platelets 11, Prothrombin 2, Stage 6
+06_generate_attributes.jpg | Generate Attributes: Age_years = Age/365.25 y Dead = if(Status==D, dead, alive)
+07_set_role.jpg | Set Role: Dead=label, ID=id, Status=metadata, N_Days=interpretation
+08_estadisticas_roles_1.jpg | Datos tras 01_preparacion (1/2): label Dead (161 dead / 257 alive), NA convertidos a missing
+09_estadisticas_roles_2.jpg | Datos tras 01_preparacion (2/2)
+10_proceso_01_preparacion.jpg | Proceso 01_preparacion completo
+11_scatter_bilirubin_ndays.jpg | Scatter Bilirubin vs N_Days coloreado por Dead (N_Days NO se usa como predictor)
+12_scatter_bilirubin_edad.jpg | Scatter Bilirubin vs Age_years coloreado por Dead
+13_scatter_bilirubin_albumin.jpg | Scatter Bilirubin vs Albumin coloreado por Dead: los fallecidos tienen bilirrubina alta y albumina baja
+14_hist_albumin.jpg | Histograma de Albumin por clase: casi normal
+15_hist_bilirubin.jpg | Histograma de Bilirubin por clase: cola larga a la derecha (no normal)
+16_hist_copper.jpg | Histograma de Copper por clase: asimetrico
+17_hist_alkphos.jpg | Histograma de Alk_Phos por clase: muy asimetrico
+18_hist_prothrombin.jpg | Histograma de Prothrombin por clase
+19_hist_edad.jpg | Histograma de Age_years por clase: aproximadamente normal
+20_box_edad.jpg | Boxplot Age_years por clase
+21_box_bilirubin.jpg | Boxplot Bilirubin por clase: mediana mucho mayor en fallecidos
+22_box_albumin.jpg | Boxplot Albumin por clase: menor en fallecidos
+23_box_copper.jpg | Boxplot Copper por clase
+24_box_prothrombin.jpg | Boxplot Prothrombin por clase
+26_parallel_coordinates_sin_normalizar.jpg | Coordenadas paralelas sin normalizar: Copper domina por su rango, justifica normalizar
+25_scatter_matrix.jpg | Scatter matrix (Prothrombin, Bilirubin, Albumin, Copper, Age_years) coloreada por Dead
+27_matriz_correlacion_tabla.jpg | Correlation Matrix (Pearson) entre las variables numericas
+28_matriz_correlacion_heatmap.jpg | Heatmap de la matriz de correlacion: Bilirubin correlaciona con Copper, SGOT, Tryglicerides y Cholesterol (~0.4)
+29_proceso_03_construccion.jpg | Proceso 03_transformacion en construccion
+30_estadisticas_transformado_1.jpg | Datos tras 03_transformacion (1/2): 0 missing, variables log y normalizadas (media 0)
+31_estadisticas_transformado_2.jpg | Datos tras 03_transformacion (2/2): Drug con categoria NoTrial, nominales imputadas con la moda
+32_scatter_logbilirubin_albumin.jpg | Scatter log_Bilirubin vs Albumin (normalizados): separacion de clases mas clara
+33_hist_log_bilirubin.jpg | Histograma de log_Bilirubin: la cola larga desaparece, distribucion mucho mas simetrica
+34_parallel_coordinates_normalizado.jpg | Coordenadas paralelas tras log + normalizacion Z: todas las variables en la misma escala
+35_proceso_03_transformacion.jpg | Proceso 03_transformacion completo: imputacion, logaritmos, normalizacion Z, Store y Write CSV
+36_pesos_correlation.jpg | Weight by Correlation: log_Bilirubin, Prothrombin, log_Copper, Stage, Ascites y Albumin arriba
+37_pesos_information_gain.jpg | Weight by Information Gain: log_Bilirubin y Prothrombin arriba; Drug y Sex abajo
+38_pesos_gain_ratio.jpg | Weight by Information Gain Ratio: Ascites, log_Bilirubin, Prothrombin arriba
+39_pesos_chi_squared.jpg | Weight by Chi Squared: log_Bilirubin, Prothrombin, log_Copper, Albumin, Stage arriba
+40_pesos_relief.jpg | Weight by Relief: resultado distinto (Hepatomegaly, Sex, Drug arriba) - discrepa del resto
+41_proceso_04_pesos.jpg | Proceso 04_pesos_atributos: Multiply + 5 operadores Weight by
+42_proceso_05_forward_selection.jpg | Proceso 05_forward_selection (nivel superior)
+43_forward_selection_validacion_cruzada.jpg | Interior: Cross Validation (10 folds) con Decision Tree, Apply Model y Performance
+44_forward_selection_rendimiento.jpg | Forward Selection: accuracy 75.61% +/- 5.56% (arbol de decision, CV 10 folds)
+45_forward_selection_atributos.jpg | Forward Selection: elige solo Prothrombin y Spiders (1 = seleccionado)
